@@ -1,0 +1,39 @@
+<link rel="stylesheet" href="./style.css" />
+<div class="game-container">
+  <header class="game-header">
+    <div class="stat-box">
+      <span class="stat-label">POSIZIONE</span>
+      <span class="stat-value" id="position">1/4</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-label">LAP</span>
+      <span class="stat-value" id="lap">1/3</span>
+    </div>
+    <button id="restart-btn" class="btn">RESTART</button>
+  </header>
+
+  <div class="canvas-wrapper">
+    <canvas id="game-canvas" width="400" height="600"></canvas>
+    <div id="overlay" class="overlay hidden">
+      <h2 id="overlay-title">GRANDE VITTORIA</h2>
+      <p id="overlay-msg">Hai dominato la pista.</p>
+      <button id="overlay-btn" class="btn btn-primary">RIGIOCA</button>
+    </div>
+  </div>
+
+  <div class="touch-controls">
+    <div class="touch-group">
+      <button id="btn-left" class="touch-btn">◀</button>
+      <button id="btn-right" class="touch-btn">▶</button>
+    </div>
+    <div class="touch-group">
+      <button id="btn-brake" class="touch-btn brake-btn">FRENO</button>
+      <button id="btn-gas" class="touch-btn gas-btn">GAS</button>
+    </div>
+  </div>
+
+  <footer class="game-footer">
+    <p>Frecce/WASD su PC • Touchpad su Mobile</p>
+  </footer>
+</div>
+<script type="module" src="./script.js"></script>
