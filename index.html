@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Game Hub Barsanti</title>
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand-wrap">
+      <button id="backBtn" type="button" class="btn-secondary" hidden aria-label="Torna alla vetrina">
+        ← Hub
+      </button>
+      <h1 id="headerTitle" class="brand">Game Hub</h1>
+    </div>
+
+    <div id="hubControls" class="controls">
+      <input id="search" type="search" placeholder="Cerca un gioco..." aria-label="Cerca un gioco" />
+      <button id="shareBtn" type="button" class="btn-secondary">Condividi</button>
+      <button id="installBtn" type="button" hidden>
+        <svg class="btn-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v10" />
+          <path d="m8 9 4 4 4-4" />
+          <path d="M6 15h12" />
+          <rect x="4" y="16" width="16" height="6" rx="2.5" />
+          <circle cx="8" cy="19" r="1" fill="currentColor" stroke="none" />
+          <circle cx="16" cy="19" r="1" fill="currentColor" stroke="none" />
+        </svg>
+        <span>Installa App</span>
+      </button>
+    </div>
+
+    <div id="gameControls" class="controls" hidden>
+      <button id="reloadGameBtn" type="button" class="btn-secondary">Ricarica</button>
+      <button id="fullscreenBtn" type="button" class="btn-secondary">Schermo intero</button>
+    </div>
+
+    <div id="iosHint" class="ios-hint" hidden>
+      Su iPhone/iPad: tocca <strong>Condividi</strong> e poi <strong>Aggiungi a Home</strong>.
+    </div>
+  </header>
+
+  <main id="hubView">
+    <div id="grid" class="grid"></div>
+    <p id="status" class="status">Caricamento giochi...</p>
+  </main>
+
+  <section id="gameView" class="game-view" hidden aria-label="Area di gioco">
+    <div id="gameBox" class="game-box">
+      <iframe id="gameFrame" title="Gioco" allow="autoplay; fullscreen; gamepad" loading="eager"></iframe>
+    </div>
+  </section>
+
+  <div id="offlineToast" class="toast" role="status" aria-live="polite" hidden>
+    Sei offline: la vetrina e i giochi potrebbero non essere aggiornati.
+  </div>
+
+  <div id="updateBanner" class="toast update-toast" role="status" aria-live="polite" hidden>
+    <span>Aggiornamento disponibile.</span>
+    <button id="reloadAppBtn" type="button" class="toast-btn">Aggiorna ora</button>
+  </div>
+
+  <div id="shareModal" class="share-modal" role="dialog" aria-modal="true" aria-labelledby="shareTitle" hidden>
+    <div class="share-box">
+      <div class="share-head">
+        <strong id="shareTitle">Condividi link</strong>
+        <button id="closeShareBtn" type="button" class="btn-secondary" aria-label="Chiudi">✕</button>
+      </div>
+      <input id="shareInput" type="text" readonly />
+      <div class="share-actions">
+        <button id="copyShareInputBtn" type="button">Copia</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./script.js" defer></script>
+</body>
+</html>

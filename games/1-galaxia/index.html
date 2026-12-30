@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Progetto Ultron Barsanti</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+<div class="galaga-game">
+  <header class="game-header">
+    <div class="title">GALAGA // SECTOR BARSANTI</div>
+    <div class="hud">
+      <div>PUNTI: <span id="score">0</span></div>
+      <div>VITE: <span id="lives">3</span></div>
+    </div>
+  </header>
+  <div class="canvas-wrap">
+    <canvas id="game-canvas"></canvas>
+    <div class="game-overlay" id="overlay">
+      <h2 id="overlay-title">ATTACCO IMMINENTE</h2>
+      <p id="overlay-msg">Preparati a schivare i proiettili alieni!</p>
+      <button id="start-btn" class="btn-accent">AVVIA BATTAGLIA</button>
+    </div>
+  </div>
+  <div class="mobile-controls">
+    <div class="d-pad">
+      <button id="btn-left">◄ SINISTRA</button>
+      <button id="btn-right">DESTRA ►</button>
+    </div>
+    <button id="btn-fire" class="btn-fire">💥 FUOCO</button>
+  </div>
+</div>
+    <script src="./script.js"></script>
+  </body>
+</html>

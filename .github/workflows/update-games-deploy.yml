@@ -1,0 +1,103 @@
+name: Update games.json and deploy Pages
+
+on:
+  push:
+    branches: [main, master]
+    paths-ignore:
+      - 'games.json'
+  workflow_dispatch:
+
+concurrency:
+  group: pages-and-games-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  build-games-json:
+    if: github.actor != 'github-actions[bot]' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    outputs:
+      sha: ${{ steps.commit_or_head.outputs.sha }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          ref: ${{ github.ref_name }}
+
+      - name: Ensure games.json exists and populate it
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+
+            const manifestPath = path.join(process.cwd(), "games.json");
+            const gamesDir = path.join(process.cwd(), "games");
+
+            if (!fs.existsSync(manifestPath)) {
+              fs.writeFileSync(manifestPath, "[]\n");
+            }
+
+            let folders = [];
+            if (fs.existsSync(gamesDir)) {
+              folders = fs.readdirSync(gamesDir, { withFileTypes: true })
+                .filter(d => d.isDirectory())
+                .map(d => d.name)
+                .filter(name => fs.existsSync(path.join(gamesDir, name, "index.html")))
+                .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }));
+            }
+
+            fs.writeFileSync(manifestPath, JSON.stringify(folders, null, 2) + "\n");
+          '
+
+      - name: Commit and push if changed
+        id: commit_or_head
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.gov"
+          git add games.json
+          if git diff --staged --quiet; then
+            echo "Nessuna modifica a games.json"
+          else
+            git commit -m "chore: update games.json"
+            for i in 1 2 3; do
+              git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && break
+              sleep 2
+              if [ "$i" -eq 3 ]; then exit 1; fi
+            done
+          fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: build-games-json
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout exact commit
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ needs.build-games-json.outputs.sha }}
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v6
+
+      - name: Stamp cache version in sw.js
+        run: |
+          STAMP="${{ github.run_number }}-${{ github.sha }}"
+          SHORT_STAMP="${STAMP:0:15}"
+          sed -i "s/__BUILD_ID__/${SHORT_STAMP}/g" sw.js
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: '.'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,47 @@
+<link rel="stylesheet" href="./style.css" />
+<div class="ecg-monitor">
+  <header class="ecg-header">
+    <div class="title-group">
+      <span class="heart-led" id="heart-led"></span>
+      <h1>MONITOR BIOMETRICO // ECG LIVE</h1>
+    </div>
+    <span class="status-pill" id="ecg-status">SINUSALE ATTIVO</span>
+  </header>
+
+  <div class="ecg-screen-wrap">
+    <canvas id="ecg-canvas" aria-label="Tracciato elettrocardiogramma in tempo reale"></canvas>
+    <div class="overlay-readout">
+      <span class="bpm-label">FREQUENZA</span>
+      <strong class="bpm-value" id="bpm-readout">72</strong>
+      <span class="bpm-unit">BPM</span>
+    </div>
+  </div>
+
+  <div class="vitals-row">
+    <div class="vital-box">
+      <span class="v-label">SpO2</span>
+      <strong class="v-val" id="spo2-val">99%</strong>
+    </div>
+    <div class="vital-box">
+      <span class="v-label">INTERVALLO RR</span>
+      <strong class="v-val" id="rr-val">833 ms</strong>
+    </div>
+    <div class="vital-box">
+      <span class="v-label">ONDA QRS</span>
+      <strong class="v-val">88 ms</strong>
+    </div>
+  </div>
+
+  <footer class="ecg-controls">
+    <label class="slider-control">
+      <span>Target BPM: <strong id="bpm-target">72</strong></span>
+      <input id="bpm-slider" type="range" min="45" max="160" value="72" />
+    </label>
+    <div class="btn-group">
+      <button id="spike-btn" class="btn-accent" type="button">Battito Extra</button>
+      <button id="toggle-btn" class="btn-ghost" type="button">Pausa</button>
+    </div>
+  </footer>
+</div>
+
+<script type="module" src="./script.js"></script>
