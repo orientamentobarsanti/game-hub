@@ -1,0 +1,28 @@
+<link rel="stylesheet" href="./style.css" />
+<div class="game-container">
+  <header class="game-header">
+    <div class="stat-box">
+      <span class="stat-label">PUNTEGGIO</span>
+      <span class="stat-value" id="score">0</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-label">LIVELLO</span>
+      <span class="stat-value" id="level">1</span>
+    </div>
+    <button id="restart-btn" class="btn">RESTART</button>
+  </header>
+
+  <div class="canvas-wrapper">
+    <canvas id="game-canvas" width="400" height="600"></canvas>
+    <div id="overlay" class="overlay hidden">
+      <h2 id="overlay-title">GAME OVER</h2>
+      <p id="overlay-msg">Le bolle hanno conquistato il confine.</p>
+      <button id="overlay-btn" class="btn btn-primary">RICOMINCIA</button>
+    </div>
+  </div>
+
+  <footer class="game-footer">
+    <p>Trascina per mirare e rilascia per sparare!</p>
+  </footer>
+</div>
+<script type="module" src="./script.js"></script>
